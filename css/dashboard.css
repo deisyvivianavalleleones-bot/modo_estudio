@@ -1,0 +1,228 @@
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+}
+
+/* ======= HEADER ======= */
+header {
+    background: #2563eb;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.usuario span {
+    margin-right: 1rem;
+}
+
+.logout {
+    background: #ef4444;
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.logout:hover {
+    background: #dc2626;
+}
+
+/* ======= MAIN ======= */
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.panel {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+}
+
+.panel h2 {
+    color: #1e3a8a;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #93c5fd;
+    padding-bottom: 0.3rem;
+}
+
+/* ======= LISTA DE TAREAS ======= */
+.notas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Cada tarea (línea con checkbox + nota) */
+.tarea-linea {
+    display: flex;
+    align-items: center;       /* ✅ Centrado vertical del checkbox */
+    gap: 14px;
+    position: relative;
+}
+
+/* Checkbox fuera del rectángulo */
+.tarea-linea input[type="checkbox"] {
+    accent-color: #22c55e;
+    transform: scale(1.4);
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+/* Rectángulo de la nota */
+.nota {
+    background: #fff8dc;
+    padding: 12px 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    flex: 1;
+    transition: transform 0.2s, opacity 0.4s;
+    cursor: pointer;
+}
+
+.nota:hover {
+    transform: scale(1.02);
+}
+
+.nota h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #1e293b;
+}
+
+.descripcion {
+    color: #475569;
+    font-size: 0.9rem;
+    margin-top: 6px;
+}
+
+/* Efecto cuando se elimina (fade out) */
+.tarea-linea.eliminando {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.4s ease;
+}
+
+/* ======= PANEL DETALLE ======= */
+#detalle-tarea {
+    position: fixed;
+    top: 20%;
+    right: 2%;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    width: 250px;
+    transition: opacity 0.3s;
+}
+
+#detalle-tarea.oculto {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ======= MENÚ SUPERIOR ======= */
+.menu {
+  display: flex;
+  gap: 15px;
+  margin: 1rem 0;
+}
+
+.menu a {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #e0f2fe;
+  color: #1e3a8a;
+  font-weight: bold;
+}
+
+.menu a.activo {
+  background: #2563eb;
+  color: white;
+}
+
+/* ======= BOTÓN GENERAL ======= */
+.btn-agregar {
+    margin-top: 10px;
+    width: 100%;
+    padding: 8px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-agregar:hover {
+    background: #1d4ed8;
+}
+
+/* ======= FOOTER ======= */
+footer {
+    background: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 0.8rem;
+    margin-top: 2rem;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 600px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    .panel {
+        padding: 1rem;
+    }
+}
+/* ======= Estado completado ======= */
+.tarea-linea.completada .nota {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+.tarea-linea.completada {
+    order: 10; /* manda las completadas al final */
+}
+
+/* Checkbox centrado fuera del recuadro */
+.tarea-linea {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+}
+
+.tarea-linea input[type="checkbox"] {
+    accent-color: #22c55e;
+    transform: scale(1.4);
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+/* Animación suave */
+.tarea-linea {
+    transition: all 0.4s ease;
+}
